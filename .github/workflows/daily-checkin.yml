@@ -50,7 +50,7 @@ jobs:
                   "rt": rt,
                   "source": "github-actions",
                   "saved_at": int(time.time()),
-                  "version": "3.1.7",
+                  "version": "3.1.8",
               }, f, ensure_ascii=False, indent=2)
           os.chmod(path, 0o600)
           print("refresh-token 文件已写入（已脱敏，不打印明文）")
@@ -61,9 +61,10 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: python3 scripts/rt_auth.py --no-notify
 
-      # 仅当签到失败时推送提醒（未配 NOTIFY_CONFIG 则自动跳过）
+      # 仅当签到失败时推送提醒（未配 NOTIFY_CONFIG Secret 时步骤仍会执行，
+      # 但 push_message 读不到渠道配置会自动静默跳过，等效于不推送）
       - name: 签到失败推送提醒
-        if: failure() && steps.checkin.outcome == 'failure' && secrets.NOTIFY_CONFIG != ''
+        if: failure() && steps.checkin.outcome == 'failure'
         env:
           NOTIFY_CONFIG: ${{ secrets.NOTIFY_CONFIG }}
         run: |

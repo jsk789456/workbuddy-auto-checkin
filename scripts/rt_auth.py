@@ -39,7 +39,7 @@ import time
 import urllib.request
 import urllib.error
 
-VERSION = "3.1.7"
+VERSION = "3.1.8"
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)

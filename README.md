@@ -13,7 +13,7 @@
 | 项 | 说明 |
 |---|---|
 | 运行位置 | GitHub 服务器（`ubuntu-latest`），与你本机无关 |
-| 触发方式 | `schedule` cron：每天 UTC 01:00 = 北京时间 09:00 |
+| 触发方式 | `schedule` cron：每天三次（北京 09:17 / 15:43 / 21:07），刻意避开整点，漏签自动兜底 |
 | 鉴权方式 | 通道 C 长效令牌（refresh token），一次性配置后长期自续 |
 | 是否需要客户端 | **不需要**，客户端关着也能签 |
 | 是否需要开机 | **不需要** |
@@ -97,7 +97,7 @@ python scripts/rt_auth.py --export-rt
 ## 文件结构
 
 ```
-.github/workflows/daily-checkin.yml   # 定时任务定义（每天 09:00 北京时间）
+.github/workflows/daily-checkin.yml   # 定时任务定义（每天北京 09:17 / 15:43 / 21:07 三时段）
 scripts/                              # 签到助手脚本（通道 A/B/C + 推送模块）
 templates/                            # 推送配置模板 + 网页授权码工具
 README.md
