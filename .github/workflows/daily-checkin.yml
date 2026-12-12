@@ -71,5 +71,5 @@ jobs:
           mkdir -p ~/.workbuddy/scripts
           echo "$NOTIFY_CONFIG" > ~/.workbuddy/scripts/notify_config.json
           python3 scripts/push_message.py --title "WorkBuddy 每日签到失败" \
-            --message "签到 workflow（${GITHUB_WORKFLOW} #${GITHUB_RUN_ID}）执行失败，请查看 Actions 日志" \
+            --content "签到 workflow（${GITHUB_WORKFLOW} #${GITHUB_RUN_ID}）执行失败，请查看 Actions 日志" \
             || echo "推送失败，忽略"
